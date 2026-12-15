@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Artex" parent="@style/Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/artex_bg</item>
+        <item name="android:statusBarColor">@color/artex_bg</item>
+        <item name="android:navigationBarColor">@color/artex_bg</item>
+        <item name="colorPrimary">@color/artex_accent</item>
+        <item name="colorAccent">@color/artex_accent</item>
+        <item name="android:textColorPrimary">#e6edf7</item>
+        <item name="android:textColorSecondary">#8a9ab5</item>
+    </style>
+
+    <style name="ArtexDialog" parent="@style/Theme.AppCompat.Dialog.Alert">
+        <item name="android:textColorPrimary">#e6edf7</item>
+        <item name="android:textColorSecondary">#8a9ab5</item>
+        <item name="android:windowBackground">@drawable/dlg_bg</item>
+        <item name="colorAccent">@color/artex_accent</item>
+        <item name="colorPrimary">@color/artex_accent</item>
+    </style>
+
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#0b1220</color>
+    <color name="artex_bg">#0b1220</color>
+    <color name="artex_surface">#121a2b</color>
+    <color name="artex_accent">#22d3ee</color>
+</resources>

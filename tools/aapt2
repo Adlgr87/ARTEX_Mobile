@@ -1,0 +1,5 @@
+#!/bin/sh
+# aapt2 8.7.3 (x86_64) bajo qemu: el aapt2 nativo arm64 disponible (Debian 2016)
+# no puede leer los android.jar modernos y Google no publica binarios linux-arm64.
+ROOT="${ARTEX_AAPT2_ROOT:-/home/ubuntu/.artex-toolchain/aapt2-x86}"
+exec qemu-x86_64 -L "$ROOT/root" "$ROOT/aapt2" "$@"
