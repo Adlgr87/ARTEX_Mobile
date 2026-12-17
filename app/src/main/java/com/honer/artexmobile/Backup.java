@@ -35,13 +35,16 @@ import javax.crypto.spec.SecretKeySpec;
 import org.json.JSONObject;
 
 /**
- * F1: copia de seguridad completa cifrada con contraseña (AES-256-GCM).
+ * F1/F3: copia de seguridad completa cifrada con contraseña (AES-256-GCM).
  * Necesaria para migrar los datos al cambiar de firma (el APK original está
  * firmado con una clave desconocida y hay que desinstalarlo).
  *
- * Formato v2: el JSON interno (BD + claves API en claro) se cifra íntegro.
- * Una contraseña errónea falla siempre la autenticación GCM, incluso si la
- * copia no contiene perfiles LLM.
+ * Formato v2: el JSON interno (BD + claves API) se cifra íntegro.
+ * Una contraseña errónea falla siempre la autenticación GCM.
+ *
+ * Seguridad del ciclo de importación: todo el archivo importado se valida y
+ * se prepara en un archivo temporal antes de tocar la base de datos actual; si
+ * algo falla, la base de datos anterior se conserva y se restaura.
  */
 public final class Backup {
     public static final int REQ_EXPORT = 9001;
@@ -52,12 +55,16 @@ public final class Backup {
     private static final int FORMAT_VERSION = 2;
     private static final int MAX_FILE_BYTES = 128 * 1024 * 1024;
 
-    private static String pendingPass = "";
+    private static String pendingPass = null;
 
     private Backup() {
     }
 
     public static void startExport(Activity act, String pass) {
+        if (pass == null || pass.length() < 6) {
+            toast(act, "Introduce una contraseña de al menos 6 caracteres");
+            return;
+        }
         pendingPass = pass;
         String stamp = new SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(new Date());
         Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
@@ -67,11 +74,16 @@ public final class Backup {
         try {
             act.startActivityForResult(i, REQ_EXPORT);
         } catch (Exception e) {
+            pendingPass = null;
             toast(act, "No se pudo abrir el selector de archivos: " + e.getMessage());
         }
     }
 
     public static void startImport(Activity act, String pass) {
+        if (pass == null || pass.length() < 6) {
+            toast(act, "Introduce una contraseña de al menos 6 caracteres");
+            return;
+        }
         pendingPass = pass;
         Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         i.addCategory(Intent.CATEGORY_OPENABLE);
@@ -79,6 +91,7 @@ public final class Backup {
         try {
             act.startActivityForResult(i, REQ_IMPORT);
         } catch (Exception e) {
+            pendingPass = null;
             toast(act, "No se pudo abrir el selector de archivos: " + e.getMessage());
         }
     }
@@ -88,7 +101,10 @@ public final class Backup {
             return;
         }
         final String pass = pendingPass;
-        pendingPass = "";
+        pendingPass = null;
+        if (pass == null || pass.length() < 6) {
+            return;
+        }
         if (resultCode != Activity.RESULT_OK || data == null || data.getData() == null) {
             return;
         }
@@ -120,8 +136,14 @@ public final class Backup {
     // ---------------------------------------------------------------- export
 
     private static void doExport(Context ctx, Uri uri, String pass) throws Exception {
+        // Quiesce el motor para obtener un estado consistente y no exportar
+        // tareas/intents a medio escribir.
+        EngineService.INSTANCE.stop(ctx);
+        Engine.INSTANCE.stop();
+
         Db.INSTANCE.checkpoint();
-        byte[] db = readAll(ctx.getDatabasePath(DB_NAME));
+        File dbFile = ctx.getDatabasePath(DB_NAME);
+        byte[] db = readAll(dbFile);
         checkSqlite(db, "La base de datos local no es válida");
 
         // Las claves se descifran aquí y vuelven a cifrarse con la contraseña
@@ -169,6 +191,9 @@ public final class Backup {
     // ---------------------------------------------------------------- import
 
     private static void doImport(Context ctx, Uri uri, String pass) throws Exception {
+        // Bloquea la UI y quiesce el motor antes de tocar nada.
+        Engine.INSTANCE.stop();
+        EngineService.INSTANCE.stop(ctx);
         if (Engine.INSTANCE.getRunningTask() != -1L) {
             throw new Exception("detén la tarea en curso antes de importar una copia");
         }
@@ -198,6 +223,15 @@ public final class Backup {
         byte[] db = Base64.decode(inner.getString("db"), Base64.NO_WRAP);
         checkSqlite(db, "La base de datos de la copia no es válida");
 
+        // Valida la BD importada por completo antes de sustituir la actual.
+        File tmpDb = prepareTmpDb(ctx, db);
+        try {
+            validateSqliteFile(tmpDb, "La base de datos de la copia está dañada");
+        } catch (Exception e) {
+            tmpDb.delete();
+            throw e;
+        }
+
         Map<Long, String> plainKeys = new LinkedHashMap<>();
         JSONObject keys = inner.optJSONObject("keys");
         if (keys != null) {
@@ -213,7 +247,61 @@ public final class Backup {
         if (dir != null && !dir.exists() && !dir.mkdirs()) {
             throw new Exception("no se pudo crear el directorio de datos");
         }
-        File tmp = new File(dir, DB_NAME + ".import");
+
+        // Conserva una copia de seguridad de la base de datos actual para rollback.
+        File backupDb = new File(dir, DB_NAME + ".backup");
+        copyFile(target, backupDb);
+        boolean replaced = false;
+        try {
+            // Cierra la BD, sustituye el archivo y reabre con los datos importados.
+            Db.INSTANCE.closeForImport();
+            for (String suffix : new String[]{"-journal", "-wal", "-shm"}) {
+                File extra = new File(dir, DB_NAME + suffix);
+                if (extra.exists() && !extra.delete()) {
+                    throw new Exception("no se pudo limpiar el journal de la base de datos");
+                }
+            }
+            if (!tmpDb.renameTo(target)) {
+                throw new Exception("no se pudo mover la copia a su sitio");
+            }
+            replaced = true;
+
+            Db.INSTANCE.init(ctx);
+            try {
+                for (Map.Entry<Long, String> e : plainKeys.entrySet()) {
+                    Db.INSTANCE.setProfileKey(e.getKey().longValue(),
+                            Secure.INSTANCE.encrypt(e.getValue()));
+                }
+            } catch (Exception e) {
+                // No persista claves en claro aunque el Keystore falle.
+                throw new Exception("no se pudieron cifrar las claves LLM: " + e.getMessage());
+            }
+            Db.INSTANCE.recoverInterrupted();
+        } catch (Exception e) {
+            // Intenta restaurar la base de datos anterior antes de reportar el error.
+            try {
+                Db.INSTANCE.closeForImport();
+                if (replaced && backupDb.exists()) {
+                    if (!backupDb.renameTo(target)) {
+                        copyFile(backupDb, target);
+                    }
+                }
+                Db.INSTANCE.init(ctx);
+            } catch (Exception ignored) {
+            }
+            throw e;
+        } finally {
+            backupDb.delete();
+            tmpDb.delete();
+        }
+    }
+
+    private static File prepareTmpDb(Context ctx, byte[] db) throws Exception {
+        File dir = ctx.getCacheDir();
+        if (dir == null || !dir.exists() && !dir.mkdirs()) {
+            throw new Exception("no se pudo crear el directorio temporal");
+        }
+        File tmp = new File(dir, DB_NAME + ".import.tmp");
         FileOutputStream fos = new FileOutputStream(tmp);
         try {
             fos.write(db);
@@ -221,30 +309,28 @@ public final class Backup {
         } finally {
             fos.close();
         }
-        validateSqliteFile(tmp, "La base de datos de la copia está dañada");
+        return tmp;
+    }
 
-        // Solo se detiene el motor y se reemplaza la BD después de validar
-        // completamente el archivo descifrado.
-        EngineService.INSTANCE.stop(ctx);
-        Db.INSTANCE.closeForImport();
-        for (String suffix : new String[]{"-journal", "-wal", "-shm"}) {
-            File extra = new File(dir, DB_NAME + suffix);
-            if (extra.exists() && !extra.delete()) {
-                throw new Exception("no se pudo limpiar el journal de la base de datos");
+    private static void copyFile(File src, File dst) throws Exception {
+        if (!src.exists()) {
+            return;
+        }
+        InputStream in = new FileInputStream(src);
+        try {
+            OutputStream out = new FileOutputStream(dst);
+            try {
+                byte[] buf = new byte[16384];
+                int n;
+                while ((n = in.read(buf)) > 0) {
+                    out.write(buf, 0, n);
+                }
+            } finally {
+                out.close();
             }
+        } finally {
+            in.close();
         }
-        if (target.exists() && !target.delete()) {
-            throw new Exception("no se pudo reemplazar la base de datos actual");
-        }
-        if (!tmp.renameTo(target)) {
-            throw new Exception("no se pudo mover la copia a su sitio");
-        }
-
-        Db.INSTANCE.init(ctx);
-        for (Map.Entry<Long, String> e : plainKeys.entrySet()) {
-            Db.INSTANCE.setProfileKey(e.getKey().longValue(), Secure.INSTANCE.encrypt(e.getValue()));
-        }
-        Db.INSTANCE.recoverInterrupted();
     }
 
     // --------------------------------------------------------------- helpers

@@ -13,5 +13,8 @@ public final class App extends Application {
             Db.INSTANCE.setSetting("panel_url_fix", "1");
             Db.INSTANCE.setSetting("panel_mode", "local");
         }
+        // F3/F5: tras una muerte del proceso, ninguna tarea o intent debe quedar
+        // marcada como en curso de forma huérfana.
+        Db.INSTANCE.recoverInterrupted();
     }
 }

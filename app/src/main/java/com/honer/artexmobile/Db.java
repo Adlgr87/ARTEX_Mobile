@@ -98,12 +98,14 @@ public final class Db {
         }
     }
 
-    /** F1: fuerza el volcado a disco antes de copiar el archivo de BD. */
+    /** F1: fuerza el volcado a disco antes de copiar el archivo de BD. Falla si no puede verificar el estado. */
     public final synchronized void checkpoint() {
-        try {
-            getDb().execSQL("PRAGMA wal_checkpoint(FULL)");
-        } catch (Exception ignored) {
-        }
+        getDb().execSQL("PRAGMA wal_checkpoint(FULL)");
+    }
+
+    /** F1: indica si la base de datos está inicializada. */
+    public final synchronized boolean isInitialized() {
+        return helper != null;
     }
 
     /** F1: cierra la BD para poder reemplazar el archivo en una importación. */

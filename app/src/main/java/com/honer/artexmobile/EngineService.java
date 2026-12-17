@@ -3,7 +3,6 @@ package com.honer.artexmobile;
 import android.app.Notification;
 import android.app.NotificationManager;
 import android.app.NotificationChannel;
-import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
@@ -83,7 +82,7 @@ public final class EngineService extends Service {
             }
         } catch (Exception ignored) {
         }
-        return Service.START_STICKY;
+        return Service.START_NOT_STICKY;
     }
 
     /* compiled from: EngineService.kt */

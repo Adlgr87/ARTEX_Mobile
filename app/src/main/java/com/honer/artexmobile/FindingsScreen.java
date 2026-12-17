@@ -151,6 +151,9 @@ public final class FindingsScreen extends LinearLayout implements Refreshable {
             Toast.makeText(this.act, "Este hallazgo no tiene evidencia para repetir", Toast.LENGTH_SHORT).show();
             return;
         }
+        // Normaliza la tarea antes de arrancar: una tarea terminada no debe bloquear el motor.
+        Db.INSTANCE.setTaskStatus(f.getTaskId(), "idle");
+        Db.INSTANCE.resetRunning(f.getTaskId());
         Db.INSTANCE.addIntent(f.getTaskId(), "Retest: " + f.getTitle(), "retest", "{\"evidence_id\":" + f.getEvidenceId() + "}", "approved");
         Db.INSTANCE.addActivity(f.getTaskId(), "retest", "Retest encolado para: " + f.getTitle());
         Db.INSTANCE.setFindingStatus(f.getId(), "retest");

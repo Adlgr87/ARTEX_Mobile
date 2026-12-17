@@ -49,6 +49,9 @@ public final class SettingsScreen extends LinearLayout implements Refreshable {
 
     @Override // com.honer.artexmobile.Refreshable
     public void refresh() {
+        // Siempre refresca el estado de privilegios: puede cambiar fuera de Ajustes
+        // (activar Termux/Shizuku desde otra pantalla).
+        this.statusTv.setText("Estado: " + Priv.INSTANCE.cachedStatus());
         String sig = settingsSignature();
         if (Intrinsics.areEqual(sig, this.lastSig)) {
             return;
