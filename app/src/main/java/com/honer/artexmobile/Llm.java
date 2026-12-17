@@ -8,7 +8,6 @@ import java.io.Reader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLConnection;
-import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.io.CloseableKt;
 import kotlin.io.TextStreamsKt;
@@ -19,14 +18,10 @@ import kotlin.text.StringsKt;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/* compiled from: Llm.kt */
-@Metadata(d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0006\n\u0002\b\u0006\bÆ\u0002\u0018\u00002\u00020\u0001:\u0001\u0013B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J2\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\t2\b\b\u0002\u0010\u000b\u001a\u00020\f2\b\b\u0002\u0010\r\u001a\u00020\u000eJ8\u0010\u000f\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\t2\u0006\u0010\n\u001a\u00020\t2\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u0010\u001a\u00020\tH\u0002J\u0010\u0010\u0011\u001a\u0004\u0018\u00010\t2\u0006\u0010\u0012\u001a\u00020\t¨\u0006\u0014"}, d2 = {"Lcom/honer/artexmobile/Llm;", "", "<init>", "()V", "chat", "Lcom/honer/artexmobile/Llm$R;", "profile", "Lcom/honer/artexmobile/LlmProfile;", "system", "", "user", "maxTokens", "", "temp", "", "once", "tokenField", "extractJson", "s", "R", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class Llm {
     public static final Llm INSTANCE = new Llm();
 
     /* compiled from: Llm.kt */
-    @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u000b\u0018\u00002\u00020\u0001B)\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\b\b\u0002\u0010\b\u001a\u00020\u0005¢\u0006\u0004\b\t\u0010\nR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R\u0011\u0010\b\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u000e¨\u0006\u0012"}, d2 = {"Lcom/honer/artexmobile/Llm$R;", "", "ok", "", "content", "", "tokens", "", "error", "<init>", "(ZLjava/lang/String;ILjava/lang/String;)V", "getOk", "()Z", "getContent", "()Ljava/lang/String;", "getTokens", "()I", "getError", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public static final class R {
         private final String content;
         private final String error;
@@ -94,18 +89,16 @@ public final class Llm {
         return r;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x0152, code lost:
-    
-        if (r22 == null) goto L45;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     private final R once(LlmProfile profile, String system, String user, int maxTokens, double temp, String tokenField) {
+        HttpURLConnection conn = null;
         try {
             String base = StringsKt.trimEnd(StringsKt.trim((CharSequence) profile.getBaseUrl()).toString(), '/');
+            // F1: la API key no viaja sin TLS salvo a la red local (Ollama/relay propio).
+            if (StringsKt.startsWith(base, "http://", false) && !Net.isPrivateHost(Net.hostOf(base))) {
+                return new R(false, "", 0, "Bloqueado: la URL del perfil usa http:// hacia un host público. Cambia a https:// para no enviar la API key en claro.");
+            }
             URL url = new URL(base + "/chat/completions");
-            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("POST");
             conn.setConnectTimeout(30000);
             conn.setReadTimeout(120000);
@@ -165,6 +158,10 @@ public final class Llm {
                 message = "";
             }
             return new R(false, "", 0, simpleName + ": " + message);
+        } finally {
+            if (conn != null) {
+                conn.disconnect();
+            }
         }
     }
 

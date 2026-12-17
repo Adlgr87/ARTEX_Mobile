@@ -10,15 +10,11 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.Locale;
-import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.RangesKt;
 
-/* compiled from: Ui.kt */
-@Metadata(d1 = {"\u0000b\n\u0000\n\u0002\u0010\b\n\u0002\b\u0016\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\u001a\u0016\u0010\u0016\u001a\u00020\u00012\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u0001\u001a)\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u00012\b\b\u0002\u0010\u001d\u001a\u00020\u001e2\n\b\u0002\u0010\u001f\u001a\u0004\u0018\u00010\u0001¢\u0006\u0002\u0010 \u001a:\u0010!\u001a\u00020\"*\u00020\u00182\u0006\u0010#\u001a\u00020$2\b\b\u0002\u0010%\u001a\u00020\u001e2\b\b\u0002\u0010\u001c\u001a\u00020\u00012\b\b\u0002\u0010&\u001a\u00020'2\b\b\u0002\u0010(\u001a\u00020'\u001a8\u0010)\u001a\u00020\"*\u00020\u00182\u0006\u0010#\u001a\u00020$2\b\b\u0002\u0010\u001c\u001a\u00020\u00012\b\b\u0002\u0010*\u001a\u00020'2\u0010\b\u0002\u0010+\u001a\n\u0012\u0004\u0012\u00020-\u0018\u00010,\u001a(\u0010.\u001a\u00020\"*\u00020\u00182\u0006\u0010#\u001a\u00020$2\u0006\u0010/\u001a\u00020'2\f\u0010+\u001a\b\u0012\u0004\u0012\u00020-0,\u001a\u001c\u00100\u001a\u000201*\u00020\u00182\u0006\u00102\u001a\u00020\u001e2\b\b\u0002\u0010\u001c\u001a\u00020\u0001\u001a0\u00103\u001a\u000204*\u00020\u00182\u0006\u00105\u001a\u00020$2\b\b\u0002\u00106\u001a\u00020$2\b\b\u0002\u0010(\u001a\u00020'2\b\b\u0002\u00107\u001a\u00020'\u001a\n\u00108\u001a\u000209*\u00020\u0018\u001a\u0016\u0010:\u001a\u00020;2\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010<\u001a\u00020\u0001\u001a\u0016\u0010=\u001a\u00020;2\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010>\u001a\u00020\u0001\u001a\u0012\u0010?\u001a\u00020\"*\u00020\u00182\u0006\u0010@\u001a\u00020$\u001a\u000e\u0010A\u001a\u00020\u00012\u0006\u0010B\u001a\u00020$\"\u0011\u0010\u0000\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0002\u0010\u0003\"\u0011\u0010\u0004\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0003\"\u0011\u0010\u0006\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\u0003\"\u0011\u0010\b\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\u0003\"\u0011\u0010\n\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\u0003\"\u0011\u0010\f\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u0003\"\u0011\u0010\u000e\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0003\"\u0011\u0010\u0010\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0003\"\u0011\u0010\u0012\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0003\"\u0011\u0010\u0014\u001a\u00020\u0001¢\u0006\b\n\u0000\u001a\u0004\b\u0015\u0010\u0003¨\u0006C"}, d2 = {"C_BG", "", "getC_BG", "()I", "C_PANEL", "getC_PANEL", "C_PANEL2", "getC_PANEL2", "C_STROKE", "getC_STROKE", "C_TEXT", "getC_TEXT", "C_MUTED", "getC_MUTED", "C_ACCENT", "getC_ACCENT", "C_GREEN", "getC_GREEN", "C_RED", "getC_RED", "C_YELLOW", "getC_YELLOW", "dp", "ctx", "Landroid/content/Context;", "v", "rr", "Landroid/graphics/drawable/GradientDrawable;", "color", "radius", "", "stroke", "(IFLjava/lang/Integer;)Landroid/graphics/drawable/GradientDrawable;", "tv", "Landroid/widget/TextView;", "text", "", "size", "bold", "", "mono", "chip", "filled", "onClick", "Lkotlin/Function0;", "", "tab", "selected", "bar", "Landroid/view/View;", "frac", "edit", "Landroid/widget/EditText;", "hint", "value", "multi", "box", "Landroid/widget/LinearLayout;", "lpTop", "Landroid/widget/LinearLayout$LayoutParams;", "top", "lpLeft", "left", "statusChip", "st", "sevColor", "s", "app_debug"}, k = 2, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class UiKt {
     private static final int C_BG = Color.parseColor("#0B1220");
     private static final int C_PANEL = Color.parseColor("#121A2B");
@@ -88,7 +84,7 @@ public final class UiKt {
 
     public static final GradientDrawable rr(int color, float radius, Integer stroke) {
         GradientDrawable g = new GradientDrawable();
-        g.setShape(0);
+        g.setShape(GradientDrawable.RECTANGLE);
         g.setCornerRadius(radius);
         g.setColor(color);
         if (stroke != null) {
@@ -115,7 +111,7 @@ public final class UiKt {
         textView.setText(text);
         textView.setTextSize(f);
         textView.setTextColor(i);
-        textView.setTypeface(z2 ? Typeface.MONOSPACE : Typeface.DEFAULT, z ? 1 : 0);
+        textView.setTypeface(z2 ? Typeface.MONOSPACE : Typeface.DEFAULT, z ? Typeface.BOLD : Typeface.NORMAL);
         textView.setLineSpacing(0.0f, 1.15f);
         return textView;
     }
@@ -140,13 +136,13 @@ public final class UiKt {
         t.setText(text);
         t.setTextSize(13.0f);
         t.setTextColor(filled ? Color.parseColor("#06121B") : color);
-        t.setTypeface(Typeface.DEFAULT, 1);
-        t.setGravity(17);
+        t.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        t.setGravity(android.view.Gravity.CENTER);
         t.setPadding(dp($this$chip, 14), dp($this$chip, 8), dp($this$chip, 14), dp($this$chip, 8));
         t.setBackground(rr(filled ? color : C_PANEL2, dp($this$chip, 14), filled ? null : Integer.valueOf(color)));
         if (function0 != null) {
             t.setClickable(true);
-            t.setOnClickListener(new View.OnClickListener() { // from class: com.honer.artexmobile.UiKt$$ExternalSyntheticLambda0
+            t.setOnClickListener(new View.OnClickListener() {
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     function0.invoke();
@@ -164,14 +160,14 @@ public final class UiKt {
         t.setText(text);
         t.setTextSize(12.5f);
         t.setTextColor(selected ? Color.parseColor("#06121B") : C_MUTED);
-        t.setTypeface(Typeface.DEFAULT, 1);
-        t.setGravity(17);
+        t.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        t.setGravity(android.view.Gravity.CENTER);
         t.setMaxLines(1);
         t.setEllipsize(TextUtils.TruncateAt.END);
         t.setPadding(dp($this$tab, 4), dp($this$tab, 9), dp($this$tab, 4), dp($this$tab, 9));
         t.setBackground(rr(selected ? C_ACCENT : C_PANEL2, dp($this$tab, 12), selected ? null : Integer.valueOf(C_STROKE)));
         t.setClickable(true);
-        t.setOnClickListener(new View.OnClickListener() { // from class: com.honer.artexmobile.UiKt$$ExternalSyntheticLambda1
+        t.setOnClickListener(new View.OnClickListener() {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 onClick.invoke();
@@ -190,7 +186,7 @@ public final class UiKt {
     public static final View bar(Context $this$bar, float frac, int color) {
         Intrinsics.checkNotNullParameter($this$bar, "<this>");
         LinearLayout l = new LinearLayout($this$bar);
-        l.setOrientation(0);
+        l.setOrientation(LinearLayout.HORIZONTAL);
         l.setBackground(rr$default(C_PANEL2, dp($this$bar, 5), null, 4, null));
         float f = RangesKt.coerceIn(frac, 0.0f, 1.0f);
         if (f > 0.001f) {
@@ -246,7 +242,7 @@ public final class UiKt {
     public static final LinearLayout box(Context $this$box) {
         Intrinsics.checkNotNullParameter($this$box, "<this>");
         LinearLayout l = new LinearLayout($this$box);
-        l.setOrientation(1);
+        l.setOrientation(LinearLayout.VERTICAL);
         l.setPadding(dp($this$box, 16), dp($this$box, 14), dp($this$box, 16), dp($this$box, 14));
         l.setBackground(rr(C_PANEL, dp($this$box, 18), Integer.valueOf(C_STROKE)));
         return l;

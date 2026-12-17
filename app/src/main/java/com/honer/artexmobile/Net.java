@@ -1,22 +1,16 @@
 package com.honer.artexmobile;
 
-import androidx.vectordrawable.graphics.drawable.PathInterpolatorCompat;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLConnection;
-import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 
-/* compiled from: Net.kt */
-@Metadata(d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\bÆ\u0002\u0018\u00002\u00020\u0001:\u0001\fB\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u000e\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0005J\u0018\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\u00052\b\b\u0002\u0010\n\u001a\u00020\u000b¨\u0006\r"}, d2 = {"Lcom/honer/artexmobile/Net;", "", "<init>", "()V", "normalize", "", "url", "probe", "Lcom/honer/artexmobile/Net$Probe;", "urlStr", "timeoutMs", "", "Probe", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class Net {
     public static final Net INSTANCE = new Net();
 
     /* compiled from: Net.kt */
-    @Metadata(d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0011\b\u0086\b\u0018\u00002\u00020\u0001B\u001f\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\t\u0010\u0010\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0011\u001a\u00020\u0005HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0007HÆ\u0003J'\u0010\u0013\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\b\b\u0002\u0010\u0006\u001a\u00020\u0007HÆ\u0001J\u0013\u0010\u0014\u001a\u00020\u00032\b\u0010\u0015\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0016\u001a\u00020\u0005HÖ\u0001J\t\u0010\u0017\u001a\u00020\u0007HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0006\u001a\u00020\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000f¨\u0006\u0018"}, d2 = {"Lcom/honer/artexmobile/Net$Probe;", "", "ok", "", "code", "", "detail", "", "<init>", "(ZILjava/lang/String;)V", "getOk", "()Z", "getCode", "()I", "getDetail", "()Ljava/lang/String;", "component1", "component2", "component3", "copy", "equals", "other", "hashCode", "toString", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public static final /* data */ class Probe {
         private final int code;
         private final String detail;
@@ -88,15 +82,91 @@ public final class Net {
         if (u.length() == 0) {
             return "";
         }
-        if (!StringsKt.startsWith(u, "http://", false) && !StringsKt.startsWith(u, "https://", false)) {
-            return "http://" + u;
+        if (StringsKt.startsWith(u, "http://", false) || StringsKt.startsWith(u, "https://", false)) {
+            return u;
         }
-        return u;
+        // F1: no se asume http:// para hosts públicos (evita credenciales en claro).
+        return (isPrivateHost(hostOf(u)) ? "http://" : "https://") + u;
+    }
+
+    public static String hostOf(String url) {
+        String s = StringsKt.trim((CharSequence) url).toString();
+        s = StringsKt.substringAfter(s, "://", s);
+        s = StringsKt.substringBefore(s, "/", s);
+        s = StringsKt.substringBefore(s, "?", s);
+        s = StringsKt.substringBefore(s, "#", s);
+        if (StringsKt.contains((CharSequence) s, (CharSequence) "@", false)) {
+            s = StringsKt.substringAfterLast(s, "@", s);
+        }
+        if (StringsKt.startsWith(s, "[", false)) {
+            int end = StringsKt.indexOf(s, ']', 0, false);
+            return end > 0 ? s.substring(0, end + 1) : s;
+        }
+        // IPv6 literal sin corchetes (::1, fd00::1). No confundir con host:puerto.
+        int firstColon = s.indexOf(':');
+        if (firstColon >= 0 && s.indexOf(':', firstColon + 1) >= 0) {
+            return s.toLowerCase(java.util.Locale.ROOT);
+        }
+        return StringsKt.substringBefore(s, ":", s).toLowerCase(java.util.Locale.ROOT);
+    }
+
+    public static boolean isPrivateHost(String host) {
+        String h = StringsKt.trim((CharSequence) host).toString().toLowerCase(java.util.Locale.ROOT);
+        if (h.startsWith("[") && h.endsWith("]")) {
+            h = h.substring(1, h.length() - 1);
+        }
+        if (h.length() == 0) {
+            return false;
+        }
+        if (h.equals("localhost") || h.equals("::1") || h.equals("0.0.0.0")) {
+            return true;
+        }
+        if (h.endsWith(".local") || h.endsWith(".lan") || h.endsWith(".internal") || h.endsWith(".home")) {
+            return true;
+        }
+        String[] p = h.split("\\.");
+        if (p.length == 4) {
+            try {
+                int a = Integer.parseInt(p[0]);
+                int b = Integer.parseInt(p[1]);
+                int c = Integer.parseInt(p[2]);
+                int d = Integer.parseInt(p[3]);
+                if (a > 255 || b > 255 || c > 255 || d > 255) {
+                    return false;
+                }
+                if (a == 127 || a == 10) {
+                    return true;
+                }
+                if (a == 192 && b == 168) {
+                    return true;
+                }
+                if (a == 172 && b >= 16 && b <= 31) {
+                    return true;
+                }
+                return a == 169 && b == 254;
+            } catch (NumberFormatException e) {
+                return false;
+            }
+        }
+        // Solo literales IPv6: ULA fc00::/7 y link-local fe80::/10.
+        if (h.indexOf(':') < 0 || !h.matches("[0-9a-f:]+")) {
+            return false;
+        }
+        String first = h.split(":", 2)[0];
+        if (first.length() < 1 || first.length() > 4) {
+            return false;
+        }
+        try {
+            int v = Integer.parseInt(first, 16) << (4 * (4 - first.length()));
+            return (v & 0xfe00) == 0xfc00 || (v & 0xffc0) == 0xfe80;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
     public static /* synthetic */ Probe probe$default(Net net, String str, int i, int i2, Object obj) {
         if ((i2 & 2) != 0) {
-            i = PathInterpolatorCompat.MAX_NUM_POINTS;
+            i = 10000;
         }
         return net.probe(str, i);
     }

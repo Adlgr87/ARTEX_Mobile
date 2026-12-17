@@ -7,3 +7,10 @@ local.properties
 captures/
 .cxx/
 *.keystore
+*.jks
+*.apk
+*.aab
+*.hprof
+
+signing.properties
+.superpowers/

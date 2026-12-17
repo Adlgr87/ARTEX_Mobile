@@ -10,14 +10,10 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
-import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 
-/* compiled from: GraphScreen.kt */
-@Metadata(d1 = {"\u0000j\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0007\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\b\n\u0000\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005J\u0010\u0010\u0016\u001a\u00020\u00172\u0006\u0010\u0018\u001a\u00020\u0017H\u0002JH\u0010\u0019\u001a\u00020\u001a2\b\u0010\u001b\u001a\u0004\u0018\u00010\u001c2\f\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\n0\u001e2\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020\r0\u001e2\f\u0010 \u001a\b\u0012\u0004\u0012\u00020\u000f0\u001e2\f\u0010!\u001a\b\u0012\u0004\u0012\u00020\u00110\u001eJ\u0010\u0010\"\u001a\u00020\u001a2\u0006\u0010#\u001a\u00020$H\u0014J@\u0010%\u001a\u00020\u001a2\u0006\u0010#\u001a\u00020$2\u0006\u0010&\u001a\u00020\u00172\u0006\u0010'\u001a\u00020\u00172\u0006\u0010(\u001a\u00020\u00172\u0006\u0010)\u001a\u00020\u00172\u0006\u0010*\u001a\u00020\u00072\u0006\u0010+\u001a\u00020,H\u0002R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010\b\u001a\u0012\u0012\u0004\u0012\u00020\n0\tj\b\u0012\u0004\u0012\u00020\n`\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\f\u001a\u0012\u0012\u0004\u0012\u00020\r0\tj\b\u0012\u0004\u0012\u00020\r`\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\u000e\u001a\u0012\u0012\u0004\u0012\u00020\u000f0\tj\b\u0012\u0004\u0012\u00020\u000f`\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\u0010\u001a\u0012\u0012\u0004\u0012\u00020\u00110\tj\b\u0012\u0004\u0012\u00020\u0011`\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0014\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006-"}, d2 = {"Lcom/honer/artexmobile/GraphView;", "Landroid/view/View;", "ctx", "Landroid/content/Context;", "<init>", "(Landroid/content/Context;)V", "goalLabel", "", "intents", "Ljava/util/ArrayList;", "Lcom/honer/artexmobile/Intent;", "Lkotlin/collections/ArrayList;", "facts", "Lcom/honer/artexmobile/Fact;", "findings", "Lcom/honer/artexmobile/Finding;", "assets", "Lcom/honer/artexmobile/Asset;", "pLine", "Landroid/graphics/Paint;", "pFill", "pText", "dpx", "", "v", "setData", "", "t", "Lcom/honer/artexmobile/Task;", "i", "", "f", "fi", "a", "onDraw", "canvas", "Landroid/graphics/Canvas;", "drawNode", "x", "y", "w", "h", "text", "color", "", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class GraphView extends View {
     private final ArrayList<Asset> assets;
     private final ArrayList<Fact> facts;
@@ -62,7 +58,7 @@ public final class GraphView extends View {
         Intrinsics.checkNotNullParameter(f, "f");
         Intrinsics.checkNotNullParameter(fi, "fi");
         Intrinsics.checkNotNullParameter(a, "a");
-        str = t != null ? "#" + t.getId() + " " + ToolsKt.m177short(t.getGoal(), 30) : "";
+        str = t != null ? "#" + t.getId() + " " + ToolsKt.shortText(t.getGoal(), 30) : "";
         this.goalLabel = str;
         this.intents.clear();
         this.intents.addAll(CollectionsKt.takeLast(i, 5));
@@ -191,7 +187,7 @@ public final class GraphView extends View {
                 Asset next = it4.next();
                 Intrinsics.checkNotNullExpressionValue(next, "next(...)");
                 Asset a = next;
-                String label = ToolsKt.m177short(a.getValue(), 26);
+                String label = ToolsKt.shortText(a.getValue(), 26);
                 float ay = bw;
                 float bw2 = Math.min(this.pText.measureText(label) + dpx(16.0f), w3 - (pad * f));
                 if (x + bw2 > w3 - pad) {
@@ -226,7 +222,7 @@ public final class GraphView extends View {
         this.pLine.setColor(color);
         canvas.drawRoundRect(new RectF(x, y, x + w, y + h), dpx(8.0f), dpx(8.0f), this.pLine);
         this.pText.setColor(UiKt.getC_TEXT());
-        String label = ToolsKt.m177short(text, 30);
+        String label = ToolsKt.shortText(text, 30);
         while (this.pText.measureText(label) > w - dpx(8.0f) && label.length() > 4) {
             label = StringsKt.dropLast(label, 2) + "…";
         }

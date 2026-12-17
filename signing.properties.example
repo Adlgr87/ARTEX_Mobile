@@ -1,0 +1,5 @@
+# Copia este archivo como signing.properties y nunca lo subas a Git.
+storeFile=/ruta/absoluta/a/artex-release.jks
+storePassword=CAMBIA_ESTO
+keyAlias=artex
+keyPassword=CAMBIA_ESTO

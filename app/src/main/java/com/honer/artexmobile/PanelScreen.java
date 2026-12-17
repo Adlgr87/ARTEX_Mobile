@@ -23,7 +23,6 @@ import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
-import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function0;
@@ -32,9 +31,6 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.jvm.internal.StringCompanionObject;
 import kotlin.text.StringsKt;
 
-/* compiled from: PanelScreen.kt */
-@Metadata(d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0002\b\u0010\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\b\u0007\u0018\u00002\u00020\u00012\u00020\u0002B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\b\u0010\u0014\u001a\u00020\u0011H\u0002J\u0010\u0010\u0015\u001a\u00020\u000f2\u0006\u0010\u0016\u001a\u00020\u0011H\u0002J\b\u0010\u0017\u001a\u00020\u0018H\u0002J\b\u0010\u0019\u001a\u00020\u0018H\u0016J\b\u0010\u001a\u001a\u00020\u0018H\u0002J\b\u0010\u001b\u001a\u00020\u0001H\u0002J\u0010\u0010\u001c\u001a\u00020\u00182\u0006\u0010\u001d\u001a\u00020\u000fH\u0002J\b\u0010\u001e\u001a\u00020\u0018H\u0002J\b\u0010\u001f\u001a\u00020\u0001H\u0002J\b\u0010 \u001a\u00020\u0001H\u0002J\b\u0010!\u001a\u00020\u0011H\u0002J\b\u0010\"\u001a\u00020\u0018H\u0002J\b\u0010#\u001a\u00020\u0018H\u0002J\b\u0010$\u001a\u00020\u0018H\u0002J\u0006\u0010%\u001a\u00020\u000fJ\b\u0010&\u001a\u00020\u0018H\u0002J\u0010\u0010'\u001a\u00020\u00112\u0006\u0010(\u001a\u00020)H\u0002J\u0010\u0010*\u001a\u00020\u00112\u0006\u0010+\u001a\u00020,H\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006-"}, d2 = {"Lcom/honer/artexmobile/PanelScreen;", "Landroid/widget/LinearLayout;", "Lcom/honer/artexmobile/Refreshable;", "act", "Lcom/honer/artexmobile/MainActivity;", "<init>", "(Lcom/honer/artexmobile/MainActivity;)V", "web", "Landroid/webkit/WebView;", "urlEdit", "Landroid/widget/EditText;", "wrap", "scroll", "Landroid/widget/ScrollView;", "webMode", "", "pState", "", "pDetail", "lastSig", "cleanUrl", "isLocalUrl", "u", "detachWeb", "", "refresh", "render", "buildSwitch", "switchMode", "w", "renderWeb", "infoCard", "errorCard", "saveUrl", "go", "reloadOrProbe", "probe", "handleBack", "renderLocal", "hhmm", "ts", "", "kfmt", "n", "", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class PanelScreen extends LinearLayout implements Refreshable {
     private final MainActivity act;
     private String lastSig;
@@ -59,9 +55,9 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
         this.pState = "idle";
         this.pDetail = "";
         this.lastSig = "";
-        setOrientation(1);
+        setOrientation(LinearLayout.VERTICAL);
         setBackgroundColor(UiKt.getC_BG());
-        this.wrap.setOrientation(1);
+        this.wrap.setOrientation(LinearLayout.VERTICAL);
         this.wrap.setPadding(UiKt.dp(this.act, 12), UiKt.dp(this.act, 6), UiKt.dp(this.act, 12), UiKt.dp(this.act, 26));
         this.scroll.addView(this.wrap);
         this.web.getSettings().setJavaScriptEnabled(true);
@@ -69,7 +65,7 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
         this.web.getSettings().setLoadWithOverviewMode(true);
         this.web.getSettings().setUseWideViewPort(true);
         this.web.setBackgroundColor(UiKt.getC_BG());
-        this.web.setWebViewClient(new WebViewClient() { // from class: com.honer.artexmobile.PanelScreen.1
+        this.web.setWebViewClient(new WebViewClient() {
             @Override // android.webkit.WebViewClient
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                 if (request == null || request.isForMainFrame()) {
@@ -95,8 +91,6 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
     }
 
     /* compiled from: PanelScreen.kt */
-    @Metadata(d1 = {"\u0000'\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J0\u0010\u0002\u001a\u00020\u00032\b\u0010\u0004\u001a\u0004\u0018\u00010\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u00072\b\u0010\b\u001a\u0004\u0018\u00010\u00072\b\u0010\t\u001a\u0004\u0018\u00010\nH\u0016J0\u0010\u000b\u001a\u00020\u00032\b\u0010\u0004\u001a\u0004\u0018\u00010\u00052\b\u0010\u0006\u001a\u0004\u0018\u00010\u00072\b\u0010\b\u001a\u0004\u0018\u00010\u00072\b\u0010\t\u001a\u0004\u0018\u00010\nH\u0016¨\u0006\f"}, d2 = {"com/honer/artexmobile/PanelScreen$2", "Landroid/webkit/WebChromeClient;", "onJsAlert", "", "view", "Landroid/webkit/WebView;", "url", "", "message", "result", "Landroid/webkit/JsResult;", "onJsConfirm", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = 48)
-    /* renamed from: com.honer.artexmobile.PanelScreen$2, reason: invalid class name */
     public final class AnonymousClass2 extends WebChromeClient {
         AnonymousClass2() {
         }
@@ -106,12 +100,12 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
             if (result == null) {
                 return false;
             }
-            new AlertDialog.Builder(PanelScreen.this.act, R.style.ArtexDialog).setTitle("Panel ARTEX").setMessage(message == null ? "" : message).setPositiveButton("Aceptar", new DialogInterface.OnClickListener() { // from class: com.honer.artexmobile.PanelScreen$2$$ExternalSyntheticLambda3
+            new AlertDialog.Builder(PanelScreen.this.act, R.style.ArtexDialog).setTitle("Panel ARTEX").setMessage(message == null ? "" : message).setPositiveButton("Aceptar", new DialogInterface.OnClickListener() {
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
                     result.confirm();
                 }
-            }).setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: com.honer.artexmobile.PanelScreen$2$$ExternalSyntheticLambda4
+            }).setOnCancelListener(new DialogInterface.OnCancelListener() {
                 @Override // android.content.DialogInterface.OnCancelListener
                 public final void onCancel(DialogInterface dialogInterface) {
                     result.cancel();
@@ -125,17 +119,17 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
             if (result == null) {
                 return false;
             }
-            new AlertDialog.Builder(PanelScreen.this.act, R.style.ArtexDialog).setTitle("Panel ARTEX").setMessage(message == null ? "" : message).setPositiveButton("Aceptar", new DialogInterface.OnClickListener() { // from class: com.honer.artexmobile.PanelScreen$2$$ExternalSyntheticLambda0
+            new AlertDialog.Builder(PanelScreen.this.act, R.style.ArtexDialog).setTitle("Panel ARTEX").setMessage(message == null ? "" : message).setPositiveButton("Aceptar", new DialogInterface.OnClickListener() {
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
                     result.confirm();
                 }
-            }).setNegativeButton("Cancelar", new DialogInterface.OnClickListener() { // from class: com.honer.artexmobile.PanelScreen$2$$ExternalSyntheticLambda1
+            }).setNegativeButton("Cancelar", new DialogInterface.OnClickListener() {
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {
                     result.cancel();
                 }
-            }).setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: com.honer.artexmobile.PanelScreen$2$$ExternalSyntheticLambda2
+            }).setOnCancelListener(new DialogInterface.OnCancelListener() {
                 @Override // android.content.DialogInterface.OnCancelListener
                 public final void onCancel(DialogInterface dialogInterface) {
                     result.cancel();
@@ -187,7 +181,7 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
         int assetsTested = s.getAssetsTested();
         int assetsTotal = s.getAssetsTotal();
         int tokens = s.getTokens();
-        String joinToString$default = CollectionsKt.joinToString(CollectionsKt.take(Db.INSTANCE.tasks(), 5), ",", "", "", 0, "...", new Function1() { // from class: com.honer.artexmobile.PanelScreen$$ExternalSyntheticLambda8
+        String joinToString$default = CollectionsKt.joinToString(CollectionsKt.take(Db.INSTANCE.tasks(), 5), ",", "", "", 0, "...", new Function1() {
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 CharSequence refresh$lambda$0;
@@ -201,7 +195,7 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
             this.lastSig = sig;
             final int sy = this.scroll.getScrollY();
             renderLocal();
-            this.scroll.post(new Runnable() { // from class: com.honer.artexmobile.PanelScreen$$ExternalSyntheticLambda9
+            this.scroll.post(new Runnable() {
                 @Override // java.lang.Runnable
                 public final void run() {
                     PanelScreen.refresh$lambda$1(PanelScreen.this, sy);
@@ -209,19 +203,13 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
             });
         }
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final CharSequence refresh$lambda$0(Task it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return it.getId() + ":" + it.getStatus() + ":" + it.getUsedTurns();
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void refresh$lambda$1(PanelScreen this$0, int $sy) {
         this$0.scroll.scrollTo(0, $sy);
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public final void render() {
         removeAllViews();
         if (!this.webMode) {
@@ -239,11 +227,11 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
 
     private final LinearLayout buildSwitch() {
         LinearLayout row = new LinearLayout(this.act);
-        row.setOrientation(0);
+        row.setOrientation(LinearLayout.HORIZONTAL);
         row.setPadding(UiKt.dp(this.act, 12), UiKt.dp(this.act, 6), UiKt.dp(this.act, 12), UiKt.dp(this.act, 2));
         LinearLayout.LayoutParams lp1 = new LinearLayout.LayoutParams(0, -2, 1.0f);
         lp1.rightMargin = UiKt.dp(this.act, 5);
-        row.addView(UiKt.tab(this.act, "Panel local", !this.webMode, new Function0() { // from class: com.honer.artexmobile.PanelScreen$$ExternalSyntheticLambda10
+        row.addView(UiKt.tab(this.act, "Panel local", !this.webMode, new Function0() {
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 Unit buildSwitch$lambda$2;
@@ -253,7 +241,7 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
         }), lp1);
         LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(0, -2, 1.0f);
         lp2.leftMargin = UiKt.dp(this.act, 5);
-        row.addView(UiKt.tab(this.act, "Panel web · servidor", this.webMode, new Function0() { // from class: com.honer.artexmobile.PanelScreen$$ExternalSyntheticLambda11
+        row.addView(UiKt.tab(this.act, "Panel web · servidor", this.webMode, new Function0() {
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 Unit buildSwitch$lambda$3;
@@ -263,14 +251,10 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
         }), lp2);
         return row;
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit buildSwitch$lambda$2(PanelScreen this$0) {
         this$0.switchMode(false);
         return Unit.INSTANCE;
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit buildSwitch$lambda$3(PanelScreen this$0) {
         this$0.switchMode(true);
         return Unit.INSTANCE;
@@ -306,10 +290,10 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
     private final void renderWeb() {
         String stText;
         LinearLayout bar = new LinearLayout(this.act);
-        bar.setOrientation(0);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setPadding(UiKt.dp(this.act, 12), UiKt.dp(this.act, 8), UiKt.dp(this.act, 12), UiKt.dp(this.act, 2));
         bar.addView(this.urlEdit, new LinearLayout.LayoutParams(0, -2, 1.0f));
-        bar.addView(UiKt.chip(this.act, "Ir", UiKt.getC_ACCENT(), true, new Function0() { // from class: com.honer.artexmobile.PanelScreen$$ExternalSyntheticLambda0
+        bar.addView(UiKt.chip(this.act, "Ir", UiKt.getC_ACCENT(), true, new Function0() {
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 Unit renderWeb$lambda$4;
@@ -317,7 +301,7 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
                 return renderWeb$lambda$4;
             }
         }), UiKt.lpLeft(this.act, 6));
-        bar.addView(UiKt.chip$default(this.act, "Recargar", UiKt.getC_MUTED(), false, new Function0() { // from class: com.honer.artexmobile.PanelScreen$$ExternalSyntheticLambda6
+        bar.addView(UiKt.chip$default(this.act, "Recargar", UiKt.getC_MUTED(), false, new Function0() {
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 Unit renderWeb$lambda$5;
@@ -387,14 +371,10 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
         detachWeb();
         addView(infoCard());
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit renderWeb$lambda$4(PanelScreen this$0) {
         this$0.go();
         return Unit.INSTANCE;
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit renderWeb$lambda$5(PanelScreen this$0) {
         this$0.reloadOrProbe();
         return Unit.INSTANCE;
@@ -408,7 +388,7 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
         b.setLayoutParams(lp);
         b.addView(UiKt.tv$default(this.act, "Abrir el panel web de ARTEX", 15.0f, UiKt.getC_ACCENT(), true, false, 16, null));
         b.addView(UiKt.tv$default(this.act, "El panel web completo (tareas, grafo de exploración, cobertura, tráfico, aprobaciones, agentes, LLM y logs) abre una instancia ARTEX en ejecución: servidor Go + PostgreSQL + Docker.\nEn el teléfono no hay servidor: ejecútalo en tu PC, VPS o Raspberry y escribe aquí su dirección, por ejemplo http://192.168.1.20:8787 (misma red Wi‑Fi) o https://tu-dominio.\nMientras tanto, usa el Panel local o el Motor nativo de la app.", 12.5f, UiKt.getC_MUTED(), false, false, 24, null), UiKt.lpTop(this.act, 8));
-        b.addView(UiKt.chip(this.act, "Usar Panel local", UiKt.getC_ACCENT(), true, new Function0() { // from class: com.honer.artexmobile.PanelScreen$$ExternalSyntheticLambda12
+        b.addView(UiKt.chip(this.act, "Usar Panel local", UiKt.getC_ACCENT(), true, new Function0() {
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 Unit infoCard$lambda$6;
@@ -418,8 +398,6 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
         }), UiKt.lpTop(this.act, 12));
         return b;
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit infoCard$lambda$6(PanelScreen this$0) {
         this$0.switchMode(false);
         return Unit.INSTANCE;
@@ -445,9 +423,9 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
             b.addView(UiKt.tv$default(this.act, "Revisa que:\n· Haya una instancia ARTEX en marcha en esa dirección (docker compose up en el servidor).\n· El teléfono esté en la misma red o tengas VPN, y que el firewall permita el puerto.\n· La URL sea la del panel web (p. ej. http://IP:8787).", 12.0f, UiKt.getC_MUTED(), false, false, 24, null), UiKt.lpTop(this.act, 8));
         }
         LinearLayout row = new LinearLayout(this.act);
-        row.setOrientation(0);
+        row.setOrientation(LinearLayout.HORIZONTAL);
         row.setPadding(0, UiKt.dp(this.act, 10), 0, 0);
-        row.addView(UiKt.chip(this.act, "Reintentar", UiKt.getC_ACCENT(), true, new Function0() { // from class: com.honer.artexmobile.PanelScreen$$ExternalSyntheticLambda13
+        row.addView(UiKt.chip(this.act, "Reintentar", UiKt.getC_ACCENT(), true, new Function0() {
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 Unit errorCard$lambda$8;
@@ -455,7 +433,7 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
                 return errorCard$lambda$8;
             }
         }));
-        row.addView(UiKt.chip$default(this.act, "Usar Panel local", UiKt.getC_GREEN(), false, new Function0() { // from class: com.honer.artexmobile.PanelScreen$$ExternalSyntheticLambda14
+        row.addView(UiKt.chip$default(this.act, "Usar Panel local", UiKt.getC_GREEN(), false, new Function0() {
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 Unit errorCard$lambda$9;
@@ -463,7 +441,7 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
                 return errorCard$lambda$9;
             }
         }, 4, null), UiKt.lpLeft(this.act, 8));
-        row.addView(UiKt.chip$default(this.act, "Navegador", UiKt.getC_MUTED(), false, new Function0() { // from class: com.honer.artexmobile.PanelScreen$$ExternalSyntheticLambda1
+        row.addView(UiKt.chip$default(this.act, "Navegador", UiKt.getC_MUTED(), false, new Function0() {
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 Unit errorCard$lambda$10;
@@ -474,20 +452,14 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
         b.addView(row);
         return b;
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit errorCard$lambda$8(PanelScreen this$0) {
         this$0.probe();
         return Unit.INSTANCE;
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit errorCard$lambda$9(PanelScreen this$0) {
         this$0.switchMode(false);
         return Unit.INSTANCE;
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit errorCard$lambda$10(String $u, PanelScreen this$0) {
         if ($u.length() > 0) {
             try {
@@ -541,7 +513,7 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
             this.pState = "probing";
             this.pDetail = "";
             render();
-            new Thread(new Runnable() { // from class: com.honer.artexmobile.PanelScreen$$ExternalSyntheticLambda7
+            new Thread(new Runnable() {
                 @Override // java.lang.Runnable
                 public final void run() {
                     PanelScreen.probe$lambda$12(u, PanelScreen.this);
@@ -549,19 +521,15 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
             }).start();
         }
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void probe$lambda$12(final String $u, final PanelScreen this$0) {
         final Net.Probe r = Net.probe$default(Net.INSTANCE, $u, 0, 2, null);
-        this$0.act.runOnUiThread(new Runnable() { // from class: com.honer.artexmobile.PanelScreen$$ExternalSyntheticLambda5
+        this$0.act.runOnUiThread(new Runnable() {
             @Override // java.lang.Runnable
             public final void run() {
                 PanelScreen.probe$lambda$12$lambda$11(this$0, $u, r);
             }
         });
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void probe$lambda$12$lambda$11(PanelScreen this$0, String $u, Net.Probe $r) {
         if (this$0.webMode && !this$0.isLocalUrl($u)) {
             this$0.pState = $r.getOk() ? "ok" : "fail";
@@ -597,7 +565,7 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
             str = isLocalUrl(url) ? "Configurada en " + url + ", que es este mismo teléfono: aquí no puede correr el servidor ARTEX. Cambia la URL por la IP de tu PC o servidor." : "Configurada: " + url;
         }
         srv.addView(UiKt.tv$default(mainActivity, str, 12.0f, isLocalUrl(url) ? UiKt.getC_YELLOW() : UiKt.getC_MUTED(), false, false, 24, null), UiKt.lpTop(this.act, 4));
-        srv.addView(UiKt.chip$default(this.act, url.length() == 0 ? "Configurar y abrir panel web" : "Abrir panel web", UiKt.getC_ACCENT(), false, new Function0() { // from class: com.honer.artexmobile.PanelScreen$$ExternalSyntheticLambda2
+        srv.addView(UiKt.chip$default(this.act, url.length() == 0 ? "Configurar y abrir panel web" : "Abrir panel web", UiKt.getC_ACCENT(), false, new Function0() {
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 Unit renderLocal$lambda$13;
@@ -651,25 +619,25 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
             LinearLayout b = UiKt.box(this.act);
             String str3 = str2;
             Stats s2 = s;
-            b.addView(UiKt.tv$default(this.act, "#" + t.getId() + " · " + ToolsKt.m177short(t.getGoal(), 70), 13.5f, UiKt.getC_TEXT(), true, false, 16, null));
+            b.addView(UiKt.tv$default(this.act, "#" + t.getId() + " · " + ToolsKt.shortText(t.getGoal(), 70), 13.5f, UiKt.getC_TEXT(), true, false, 16, null));
             LinearLayout row = new LinearLayout(this.act);
-            row.setOrientation(0);
+            row.setOrientation(LinearLayout.HORIZONTAL);
             row.setPadding(0, UiKt.dp(this.act, 6), 0, 0);
             row.addView(UiKt.statusChip(this.act, t.getStatus()));
             MainActivity mainActivity2 = this.act;
             int usedTurns = t.getUsedTurns();
             int budgetTurns = t.getBudgetTurns();
-            String m177short = ToolsKt.m177short(t.getScope(), 30);
+            String shortText = ToolsKt.shortText(t.getScope(), 30);
             String url2 = url;
             StringBuilder append = new StringBuilder().append("  ").append(usedTurns);
             str2 = str3;
-            row.addView(UiKt.tv$default(mainActivity2, append.append(str2).append(budgetTurns).append(" turnos · scope ").append(m177short).toString(), 12.0f, UiKt.getC_MUTED(), false, false, 24, null));
+            row.addView(UiKt.tv$default(mainActivity2, append.append(str2).append(budgetTurns).append(" turnos · scope ").append(shortText).toString(), 12.0f, UiKt.getC_MUTED(), false, false, 24, null));
             b.addView(row);
             this.wrap.addView(b, UiKt.lpTop(this.act, 8));
             s = s2;
             url = url2;
         }
-        this.wrap.addView(UiKt.chip(this.act, "Ir a Motor", UiKt.getC_ACCENT(), true, new Function0() { // from class: com.honer.artexmobile.PanelScreen$$ExternalSyntheticLambda3
+        this.wrap.addView(UiKt.chip(this.act, "Ir a Motor", UiKt.getC_ACCENT(), true, new Function0() {
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 Unit renderLocal$lambda$15;
@@ -681,7 +649,7 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
         this.wrap.addView(UiKt.tv$default(this.act, "Actividad reciente", 15.0f, UiKt.getC_ACCENT(), true, false, 16, null), UiKt.lpTop(this.act, 16));
         LinearLayout linearLayout = this.wrap;
         MainActivity mainActivity3 = this.act;
-        String joinToString$default = CollectionsKt.joinToString(acts, "\n", "", "", 0, "...", new Function1() { // from class: com.honer.artexmobile.PanelScreen$$ExternalSyntheticLambda4
+        String joinToString$default = CollectionsKt.joinToString(acts, "\n", "", "", 0, "...", new Function1() {
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj2) {
                 CharSequence renderLocal$lambda$16;
@@ -694,23 +662,17 @@ public final class PanelScreen extends LinearLayout implements Refreshable {
         }
         linearLayout.addView(UiKt.tv$default(mainActivity3, joinToString$default, 11.5f, UiKt.getC_MUTED(), false, true, 8, null), UiKt.lpTop(this.act, 6));
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit renderLocal$lambda$13(PanelScreen this$0) {
         this$0.switchMode(true);
         return Unit.INSTANCE;
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit renderLocal$lambda$15(PanelScreen this$0) {
         this$0.act.goTo(1);
         return Unit.INSTANCE;
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final CharSequence renderLocal$lambda$16(PanelScreen this$0, Act it) {
         Intrinsics.checkNotNullParameter(it, "it");
-        return this$0.hhmm(it.getTs()) + " [" + it.getKind() + "] " + ToolsKt.m177short(it.getMessage(), 110);
+        return this$0.hhmm(it.getTs()) + " [" + it.getKind() + "] " + ToolsKt.shortText(it.getMessage(), 110);
     }
 
     private final String hhmm(long ts) {

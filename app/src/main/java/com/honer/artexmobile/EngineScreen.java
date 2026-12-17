@@ -13,7 +13,6 @@ import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
-import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function0;
@@ -22,9 +21,6 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
 import org.json.JSONObject;
 
-/* compiled from: EngineScreen.kt */
-@Metadata(d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u00002\u00020\u00012\u00020\u0002B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\b\u0010\u000e\u001a\u00020\u000fH\u0016J\b\u0010\u0010\u001a\u00020\rH\u0002J\b\u0010\u0011\u001a\u00020\u000fH\u0002J\b\u0010\u0012\u001a\u00020\u000fH\u0002J\u0010\u0010\u0013\u001a\u00020\u000f2\u0006\u0010\u0014\u001a\u00020\u0015H\u0002J\u0010\u0010\u0016\u001a\u00020\r2\u0006\u0010\u0017\u001a\u00020\u000bH\u0002J\u0010\u0010\u0018\u001a\u00020\r2\u0006\u0010\u0019\u001a\u00020\u001aH\u0002J\u0010\u0010\u001b\u001a\u00020\u000f2\u0006\u0010\u0014\u001a\u00020\u0015H\u0002J\u0010\u0010\u001c\u001a\u00020\u000f2\u0006\u0010\u0014\u001a\u00020\u0015H\u0002J\u0018\u0010\u001d\u001a\u00020\u000f2\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0019\u001a\u00020\u001aH\u0002J\u0018\u0010\u001e\u001a\u00020\u000f2\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0019\u001a\u00020\u001aH\u0002J\b\u0010\u001f\u001a\u00020\u000fH\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006 "}, d2 = {"Lcom/honer/artexmobile/EngineScreen;", "Landroid/widget/LinearLayout;", "Lcom/honer/artexmobile/Refreshable;", "act", "Lcom/honer/artexmobile/MainActivity;", "<init>", "(Lcom/honer/artexmobile/MainActivity;)V", "scroll", "Landroid/widget/ScrollView;", "wrap", "openTaskId", "", "lastSig", "", "refresh", "", "signature", "render", "renderList", "renderTask", "t", "Lcom/honer/artexmobile/Task;", "hhmm", "ts", "cmdLine", "i", "Lcom/honer/artexmobile/Intent;", "startTask", "stopTask", "approve", "reject", "newTaskDialog", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class EngineScreen extends LinearLayout implements Refreshable {
     private final MainActivity act;
     private String lastSig;
@@ -41,8 +37,8 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
         this.wrap = new LinearLayout(this.act);
         this.openTaskId = -1L;
         this.lastSig = "";
-        setOrientation(1);
-        this.wrap.setOrientation(1);
+        setOrientation(LinearLayout.VERTICAL);
+        this.wrap.setOrientation(LinearLayout.VERTICAL);
         this.wrap.setPadding(UiKt.dp(this.act, 12), UiKt.dp(this.act, 6), UiKt.dp(this.act, 12), UiKt.dp(this.act, 28));
         this.scroll.addView(this.wrap);
         addView(this.scroll, new LinearLayout.LayoutParams(-1, -1));
@@ -87,25 +83,23 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
         } else {
             renderTask(t);
         }
-        this.scroll.post(new Runnable() { // from class: com.honer.artexmobile.EngineScreen$$ExternalSyntheticLambda3
+        this.scroll.post(new Runnable() {
             @Override // java.lang.Runnable
             public final void run() {
                 EngineScreen.render$lambda$0(EngineScreen.this, sy);
             }
         });
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void render$lambda$0(EngineScreen this$0, int $sy) {
         this$0.scroll.scrollTo(0, $sy);
     }
 
     private final void renderList() {
         LinearLayout row = new LinearLayout(this.act);
-        row.setOrientation(0);
+        row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(16);
         row.addView(UiKt.tv$default(this.act, "Tareas", 18.0f, UiKt.getC_TEXT(), true, false, 16, null), new LinearLayout.LayoutParams(0, -2, 1.0f));
-        row.addView(UiKt.chip(this.act, "+ Nueva tarea", UiKt.getC_ACCENT(), true, new Function0() { // from class: com.honer.artexmobile.EngineScreen$$ExternalSyntheticLambda5
+        row.addView(UiKt.chip(this.act, "+ Nueva tarea", UiKt.getC_ACCENT(), true, new Function0() {
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 Unit renderList$lambda$1;
@@ -120,15 +114,15 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
         }
         for (final Task t : tasks) {
             LinearLayout b = UiKt.box(this.act);
-            b.addView(UiKt.tv$default(this.act, "#" + t.getId() + " · " + ToolsKt.m177short(t.getGoal(), 90), 15.0f, UiKt.getC_TEXT(), true, false, 16, null));
+            b.addView(UiKt.tv$default(this.act, "#" + t.getId() + " · " + ToolsKt.shortText(t.getGoal(), 90), 15.0f, UiKt.getC_TEXT(), true, false, 16, null));
             LinearLayout stRow = new LinearLayout(this.act);
-            stRow.setOrientation(0);
+            stRow.setOrientation(LinearLayout.HORIZONTAL);
             stRow.setPadding(0, UiKt.dp(this.act, 8), 0, 0);
             stRow.addView(UiKt.statusChip(this.act, t.getStatus()));
             b.addView(stRow);
-            b.addView(UiKt.tv$default(this.act, "Scope: " + ToolsKt.m177short(t.getScope(), 90), 12.0f, UiKt.getC_MUTED(), false, false, 24, null), UiKt.lpTop(this.act, 6));
+            b.addView(UiKt.tv$default(this.act, "Scope: " + ToolsKt.shortText(t.getScope(), 90), 12.0f, UiKt.getC_MUTED(), false, false, 24, null), UiKt.lpTop(this.act, 6));
             b.addView(UiKt.tv$default(this.act, "Turnos " + t.getUsedTurns() + "/" + t.getBudgetTurns() + " · Tokens " + t.getUsedTokens() + "/" + t.getBudgetTokens(), 12.0f, UiKt.getC_MUTED(), false, false, 24, null), UiKt.lpTop(this.act, 2));
-            b.addView(UiKt.chip$default(this.act, "Abrir", UiKt.getC_ACCENT(), false, new Function0() { // from class: com.honer.artexmobile.EngineScreen$$ExternalSyntheticLambda6
+            b.addView(UiKt.chip$default(this.act, "Abrir", UiKt.getC_ACCENT(), false, new Function0() {
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
                     Unit renderList$lambda$2;
@@ -139,14 +133,10 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
             this.wrap.addView(b, UiKt.lpTop(this.act, 12));
         }
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit renderList$lambda$1(EngineScreen this$0) {
         this$0.newTaskDialog();
         return Unit.INSTANCE;
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit renderList$lambda$2(EngineScreen this$0, Task $t) {
         this$0.openTaskId = $t.getId();
         Db.INSTANCE.setSettingInt("focus_task", (int) $t.getId());
@@ -164,10 +154,10 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
         head.addView(UiKt.tv$default(this.act, "Scope: " + t.getScope(), 12.0f, UiKt.getC_MUTED(), false, false, 24, null), UiKt.lpTop(this.act, 4));
         LinearLayout chips2 = new LinearLayout(this.act);
         int i = 0;
-        chips2.setOrientation(0);
+        chips2.setOrientation(LinearLayout.HORIZONTAL);
         chips2.setPadding(0, UiKt.dp(this.act, 8), 0, 0);
         chips2.addView(UiKt.statusChip(this.act, t.getStatus()));
-        chips2.addView(UiKt.chip$default(this.act, "Turbo: " + (t.getTurbo() ? "ON" : "OFF"), t.getTurbo() ? UiKt.getC_YELLOW() : UiKt.getC_MUTED(), false, new Function0() { // from class: com.honer.artexmobile.EngineScreen$$ExternalSyntheticLambda7
+        chips2.addView(UiKt.chip$default(this.act, "Turbo: " + (t.getTurbo() ? "ON" : "OFF"), t.getTurbo() ? UiKt.getC_YELLOW() : UiKt.getC_MUTED(), false, new Function0() {
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 Unit renderTask$lambda$3;
@@ -178,12 +168,12 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
         head.addView(chips2);
         head.addView(UiKt.tv$default(this.act, "Turnos " + t.getUsedTurns() + "/" + t.getBudgetTurns() + " · Tokens " + t.getUsedTokens() + "/" + t.getBudgetTokens() + " · Gate " + (t.getGate() ? "ON" : "OFF") + " · Rotación " + (t.getRotate() ? "ON" : "OFF"), 12.0f, UiKt.getC_MUTED(), false, false, 24, null), UiKt.lpTop(this.act, 8));
         LinearLayout runRow2 = new LinearLayout(this.act);
-        runRow2.setOrientation(0);
+        runRow2.setOrientation(LinearLayout.HORIZONTAL);
         runRow2.setGravity(16);
         runRow2.setPadding(0, UiKt.dp(this.act, 10), 0, 0);
         boolean running = Engine.INSTANCE.isRunning(t.getId());
         if (running) {
-            runRow2.addView(UiKt.chip(this.act, "■ Detener", UiKt.getC_RED(), true, new Function0() { // from class: com.honer.artexmobile.EngineScreen$$ExternalSyntheticLambda8
+            runRow2.addView(UiKt.chip(this.act, "■ Detener", UiKt.getC_RED(), true, new Function0() {
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
                     Unit renderTask$lambda$4;
@@ -193,7 +183,7 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
             }));
             runRow2.addView(UiKt.tv$default(this.act, "  ejecutando…", 12.0f, UiKt.getC_MUTED(), false, false, 24, null));
         } else if (Intrinsics.areEqual(t.getStatus(), "done")) {
-            runRow2.addView(UiKt.chip(this.act, "Reiniciar ciclo", UiKt.getC_ACCENT(), true, new Function0() { // from class: com.honer.artexmobile.EngineScreen$$ExternalSyntheticLambda9
+            runRow2.addView(UiKt.chip(this.act, "Reiniciar ciclo", UiKt.getC_ACCENT(), true, new Function0() {
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
                     Unit renderTask$lambda$5;
@@ -202,7 +192,7 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
                 }
             }));
         } else {
-            runRow2.addView(UiKt.chip(this.act, "▶ Iniciar / Reanudar", UiKt.getC_GREEN(), true, new Function0() { // from class: com.honer.artexmobile.EngineScreen$$ExternalSyntheticLambda10
+            runRow2.addView(UiKt.chip(this.act, "▶ Iniciar / Reanudar", UiKt.getC_GREEN(), true, new Function0() {
                 @Override // kotlin.jvm.functions.Function0
                 public final Object invoke() {
                     Unit renderTask$lambda$6;
@@ -215,7 +205,7 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
             }
         }
         head.addView(runRow2);
-        head.addView(UiKt.chip$default(this.act, "← Volver a tareas", UiKt.getC_MUTED(), false, new Function0() { // from class: com.honer.artexmobile.EngineScreen$$ExternalSyntheticLambda11
+        head.addView(UiKt.chip$default(this.act, "← Volver a tareas", UiKt.getC_MUTED(), false, new Function0() {
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
                 Unit renderTask$lambda$7;
@@ -241,19 +231,19 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
             meta.addView(UiKt.chip$default(this.act, i2.getTool(), UiKt.getC_ACCENT(), false, null, 12, null));
             meta.addView(UiKt.statusChip(this.act, i2.getStatus()), UiKt.lpLeft(this.act, 8));
             b.addView(meta);
-            b.addView(UiKt.tv$default(this.act, ToolsKt.m177short(cmdLine(i2), 240), 12.0f, UiKt.getC_MUTED(), false, true, 8, null), UiKt.lpTop(this.act, 6));
+            b.addView(UiKt.tv$default(this.act, ToolsKt.shortText(cmdLine(i2), 240), 12.0f, UiKt.getC_MUTED(), false, true, 8, null), UiKt.lpTop(this.act, 6));
             if (!Intrinsics.areEqual(i2.getStatus(), "waiting_approval")) {
                 chips = chips2;
                 runRow = runRow2;
                 it = it2;
             } else {
                 LinearLayout row2 = new LinearLayout(this.act);
-                row2.setOrientation(0);
+                row2.setOrientation(LinearLayout.HORIZONTAL);
                 chips = chips2;
                 row2.setPadding(0, UiKt.dp(this.act, 8), 0, 0);
                 runRow = runRow2;
                 it = it2;
-                row2.addView(UiKt.chip(this.act, "Aprobar", UiKt.getC_GREEN(), true, new Function0() { // from class: com.honer.artexmobile.EngineScreen$$ExternalSyntheticLambda12
+                row2.addView(UiKt.chip(this.act, "Aprobar", UiKt.getC_GREEN(), true, new Function0() {
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
                         Unit renderTask$lambda$8;
@@ -261,7 +251,7 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
                         return renderTask$lambda$8;
                     }
                 }));
-                row2.addView(UiKt.chip$default(this.act, "Rechazar", UiKt.getC_RED(), false, new Function0() { // from class: com.honer.artexmobile.EngineScreen$$ExternalSyntheticLambda1
+                row2.addView(UiKt.chip$default(this.act, "Rechazar", UiKt.getC_RED(), false, new Function0() {
                     @Override // kotlin.jvm.functions.Function0
                     public final Object invoke() {
                         Unit renderTask$lambda$9;
@@ -272,7 +262,7 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
                 b.addView(row2);
             }
             if (!StringsKt.isBlank(i2.getResult())) {
-                b.addView(UiKt.tv$default(this.act, ToolsKt.m177short(i2.getResult(), 340), 12.0f, UiKt.getC_TEXT(), false, true, 8, null), UiKt.lpTop(this.act, 8));
+                b.addView(UiKt.tv$default(this.act, ToolsKt.shortText(i2.getResult(), 340), 12.0f, UiKt.getC_TEXT(), false, true, 8, null), UiKt.lpTop(this.act, 8));
             }
             this.wrap.addView(b, UiKt.lpTop(this.act, 10));
             head = head2;
@@ -289,14 +279,14 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
         for (Finding f : CollectionsKt.take(fnd, 15)) {
             LinearLayout b2 = UiKt.box(this.act);
             b2.addView(UiKt.tv$default(this.act, f.getTitle(), 14.0f, UiKt.getC_TEXT(), true, false, 16, null));
-            b2.addView(UiKt.tv$default(this.act, f.getSeverity() + " · " + f.getPoe() + " · " + f.getStatus() + (StringsKt.isBlank(f.getNote()) ^ true ? " · " + ToolsKt.m177short(f.getNote(), 200) : ""), 12.0f, UiKt.getC_MUTED(), false, false, 24, null), UiKt.lpTop(this.act, 4));
+            b2.addView(UiKt.tv$default(this.act, f.getSeverity() + " · " + f.getPoe() + " · " + f.getStatus() + (StringsKt.isBlank(f.getNote()) ^ true ? " · " + ToolsKt.shortText(f.getNote(), 200) : ""), 12.0f, UiKt.getC_MUTED(), false, false, 24, null), UiKt.lpTop(this.act, 4));
             this.wrap.addView(b2, UiKt.lpTop(this.act, 8));
         }
         List acts = Db.INSTANCE.activity(t.getId(), 40);
         this.wrap.addView(UiKt.tv$default(this.act, "Actividad", 15.0f, UiKt.getC_ACCENT(), true, false, 16, null), UiKt.lpTop(this.act, 16));
         LinearLayout linearLayout = this.wrap;
         MainActivity mainActivity = this.act;
-        String joinToString$default = CollectionsKt.joinToString(acts, "\n", "", "", 0, "...", new Function1() { // from class: com.honer.artexmobile.EngineScreen$$ExternalSyntheticLambda2
+        String joinToString$default = CollectionsKt.joinToString(acts, "\n", "", "", 0, "...", new Function1() {
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
                 CharSequence renderTask$lambda$10;
@@ -309,8 +299,6 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
         }
         linearLayout.addView(UiKt.tv$default(mainActivity, joinToString$default, 12.0f, UiKt.getC_MUTED(), false, true, 8, null), UiKt.lpTop(this.act, 6));
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit renderTask$lambda$3(Task $t, EngineScreen this$0) {
         Db.INSTANCE.setTaskTurbo($t.getId(), !$t.getTurbo());
         Db.INSTANCE.addActivity($t.getId(), "task", "Turbo → " + (!$t.getTurbo() ? "ON" : "OFF"));
@@ -318,46 +306,32 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
         this$0.render();
         return Unit.INSTANCE;
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit renderTask$lambda$4(EngineScreen this$0, Task $t) {
         this$0.stopTask($t);
         return Unit.INSTANCE;
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit renderTask$lambda$5(EngineScreen this$0, Task $t) {
         this$0.startTask($t);
         return Unit.INSTANCE;
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit renderTask$lambda$6(EngineScreen this$0, Task $t) {
         this$0.startTask($t);
         return Unit.INSTANCE;
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit renderTask$lambda$7(EngineScreen this$0) {
         this$0.openTaskId = -1L;
         this$0.lastSig = "";
         this$0.render();
         return Unit.INSTANCE;
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit renderTask$lambda$8(EngineScreen this$0, Task $t, Intent $i) {
         this$0.approve($t, $i);
         return Unit.INSTANCE;
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final Unit renderTask$lambda$9(EngineScreen this$0, Task $t, Intent $i) {
         this$0.reject($t, $i);
         return Unit.INSTANCE;
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final CharSequence renderTask$lambda$10(EngineScreen this$0, Act it) {
         Intrinsics.checkNotNullParameter(it, "it");
         return this$0.hhmm(it.getTs()) + " [" + it.getKind() + "] " + it.getMessage();
@@ -457,7 +431,7 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
 
     private final void approve(Task t, Intent i) {
         Db.setIntentStatus$default(Db.INSTANCE, i.getId(), "approved", null, 4, null);
-        Db.INSTANCE.addActivity(t.getId(), "gate", "Aprobado por el operador: " + ToolsKt.m177short(cmdLine(i), 160));
+        Db.INSTANCE.addActivity(t.getId(), "gate", "Aprobado por el operador: " + ToolsKt.shortText(cmdLine(i), 160));
         Db.INSTANCE.setTaskStatus(t.getId(), "idle");
         this.act.askNotificationPermission();
         Engine engine = Engine.INSTANCE;
@@ -470,7 +444,7 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
 
     private final void reject(Task t, Intent i) {
         Db.setIntentStatus$default(Db.INSTANCE, i.getId(), "rejected", null, 4, null);
-        Db.INSTANCE.addActivity(t.getId(), "gate", "Rechazado por el operador: " + ToolsKt.m177short(cmdLine(i), 160));
+        Db.INSTANCE.addActivity(t.getId(), "gate", "Rechazado por el operador: " + ToolsKt.shortText(cmdLine(i), 160));
         Db.INSTANCE.setTaskStatus(t.getId(), "idle");
         Engine engine = Engine.INSTANCE;
         Context applicationContext = this.act.getApplicationContext();
@@ -492,7 +466,7 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
         rotCb.setChecked(false);
         rotCb.setTextColor(UiKt.getC_TEXT());
         LinearLayout box = new LinearLayout(this.act);
-        box.setOrientation(1);
+        box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(UiKt.dp(this.act, 20), UiKt.dp(this.act, 14), UiKt.dp(this.act, 20), UiKt.dp(this.act, 14));
         box.addView(UiKt.tv$default(this.act, "Nueva tarea", 18.0f, UiKt.getC_ACCENT(), true, false, 16, null));
         box.addView(goal, UiKt.lpTop(this.act, 12));
@@ -503,7 +477,7 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
         box.addView(gateCb, UiKt.lpTop(this.act, 8));
         box.addView(rotCb);
         final AlertDialog d = new AlertDialog.Builder(this.act, R.style.ArtexDialog).setView(box).setPositiveButton("Crear", (DialogInterface.OnClickListener) null).setNegativeButton("Cancelar", (DialogInterface.OnClickListener) null).create();
-        d.setOnShowListener(new DialogInterface.OnShowListener() { // from class: com.honer.artexmobile.EngineScreen$$ExternalSyntheticLambda0
+        d.setOnShowListener(new DialogInterface.OnShowListener() {
             @Override // android.content.DialogInterface.OnShowListener
             public final void onShow(DialogInterface dialogInterface) {
                 EngineScreen.newTaskDialog$lambda$13(d, goal, scope, gateCb, rotCb, EngineScreen.this, dialogInterface);
@@ -511,18 +485,14 @@ public final class EngineScreen extends LinearLayout implements Refreshable {
         });
         d.show();
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void newTaskDialog$lambda$13(final AlertDialog $d, final EditText $goal, final EditText $scope, final CheckBox $gateCb, final CheckBox $rotCb, final EngineScreen this$0, DialogInterface it) {
-        $d.getButton(-1).setOnClickListener(new View.OnClickListener() { // from class: com.honer.artexmobile.EngineScreen$$ExternalSyntheticLambda4
+        $d.getButton(-1).setOnClickListener(new View.OnClickListener() {
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 EngineScreen.newTaskDialog$lambda$13$lambda$12($goal, $scope, $gateCb, $rotCb, this$0, $d, view);
             }
         });
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void newTaskDialog$lambda$13$lambda$12(EditText $goal, EditText $scope, CheckBox $gateCb, CheckBox $rotCb, EngineScreen this$0, AlertDialog $d, View it) {
         String g = StringsKt.trim((CharSequence) $goal.getText().toString()).toString();
         String s = StringsKt.trim((CharSequence) $scope.getText().toString()).toString();

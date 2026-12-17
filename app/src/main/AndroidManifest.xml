@@ -13,14 +13,16 @@
         <package android:name="moe.shizuku.privileged.api" />
     </queries>
 
-    <!-- Baseline F0: fiel al APK 1.1.0. F1 quita debuggable y cleartext. -->
+    <!-- F1: sin debuggable. El trafico en claro sigue permitido porque la app
+         escanea objetivos HTTP arbitrarios y habla con el panel/Ollama en LAN;
+         las credenciales LLM solo se envian por https (o a hosts privados). -->
     <application
         android:name="com.honer.artexmobile.App"
         android:allowBackup="false"
-        android:debuggable="true"
         android:extractNativeLibs="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@style/Theme.Artex"
         android:usesCleartextTraffic="true">

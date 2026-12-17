@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- F0: se mantiene el comportamiento original (cleartext permitido).
-     F1 lo sustituye por HTTPS-only con excepción de loopback. -->
+<!-- F1: el escáner necesita alcanzar objetivos HTTP arbitrarios, por lo que el
+     cleartext de red sigue permitido. Las credenciales LLM se protegen en
+     Net/Llm: solo se envían por HTTPS o a hosts privados/loopback. -->
 <network-security-config>
     <base-config cleartextTrafficPermitted="true">
         <trust-anchors>

@@ -4,13 +4,9 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.Collection;
 import java.util.List;
-import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
 
-/* compiled from: GraphScreen.kt */
-@Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0018\u00002\u00020\u00012\u00020\u0002B\u000f\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0004\b\u0005\u0010\u0006J\n\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0002J\b\u0010\u000f\u001a\u00020\u0010H\u0016J\b\u0010\u0011\u001a\u00020\u0010H\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Lcom/honer/artexmobile/GraphScreen;", "Landroid/widget/LinearLayout;", "Lcom/honer/artexmobile/Refreshable;", "act", "Lcom/honer/artexmobile/MainActivity;", "<init>", "(Lcom/honer/artexmobile/MainActivity;)V", "gv", "Lcom/honer/artexmobile/GraphView;", "info", "Landroid/widget/TextView;", "lastSig", "", "currentTask", "Lcom/honer/artexmobile/Task;", "refresh", "", "render", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class GraphScreen extends LinearLayout implements Refreshable {
     private final MainActivity act;
     private final GraphView gv;
@@ -25,7 +21,7 @@ public final class GraphScreen extends LinearLayout implements Refreshable {
         this.gv = new GraphView(this.act);
         this.info = UiKt.tv$default(this.act, "", 13.0f, UiKt.getC_MUTED(), false, false, 24, null);
         this.lastSig = "";
-        setOrientation(1);
+        setOrientation(LinearLayout.VERTICAL);
         this.info.setPadding(UiKt.dp(this.act, 14), UiKt.dp(this.act, 8), UiKt.dp(this.act, 14), UiKt.dp(this.act, 4));
         addView(this.info);
         addView(this.gv, new LinearLayout.LayoutParams(-1, 0, 1.0f));
@@ -100,7 +96,7 @@ public final class GraphScreen extends LinearLayout implements Refreshable {
         List assets = Db.INSTANCE.assets(t.getId());
         TextView textView = this.info;
         long id = t.getId();
-        String m177short = ToolsKt.m177short(t.getGoal(), 60);
+        String shortText = ToolsKt.shortText(t.getGoal(), 60);
         int size = intents.size();
         int size2 = facts.size();
         int size3 = findings.size();
@@ -116,7 +112,7 @@ public final class GraphScreen extends LinearLayout implements Refreshable {
                 }
             }
         }
-        textView.setText("Tarea #" + id + " · " + m177short + "\n" + size + " intents · " + size2 + " facts · " + size3 + " hallazgos · " + count$iv + "/" + assets.size() + " activos probados");
+        textView.setText("Tarea #" + id + " · " + shortText + "\n" + size + " intents · " + size2 + " facts · " + size3 + " hallazgos · " + count$iv + "/" + assets.size() + " activos probados");
         this.gv.setData(t, intents, facts, findings, assets);
     }
 }

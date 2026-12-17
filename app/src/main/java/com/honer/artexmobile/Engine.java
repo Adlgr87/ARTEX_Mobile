@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
-import kotlin.Metadata;
 import kotlin.Triple;
 import kotlin.collections.CollectionsKt;
 import kotlin.jvm.internal.Intrinsics;
@@ -20,9 +19,6 @@ import kotlin.text.StringsKt;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/* compiled from: Engine.kt */
-@Metadata(d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\bÆ\u0002\u0018\u00002\u00020\u0001:\u0001,B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003J\u0016\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u000b2\u0006\u0010\u0013\u001a\u00020\u0005J\u0006\u0010\u0014\u001a\u00020\u0011J\u000e\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0013\u001a\u00020\u0005J \u0010\u0017\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u000b2\u0006\u0010\u0013\u001a\u00020\u00052\u0006\u0010\u0018\u001a\u00020\u0005H\u0002J\u0012\u0010\u0019\u001a\u0004\u0018\u00010\u001a2\u0006\u0010\u0013\u001a\u00020\u0005H\u0002J\u0010\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001aH\u0002J\u0018\u0010\u001e\u001a\u00020\u00162\u0006\u0010\u001f\u001a\u00020 2\u0006\u0010\u001d\u001a\u00020\u001aH\u0002J\u001a\u0010!\u001a\u0004\u0018\u00010\"2\u0006\u0010\u001f\u001a\u00020 2\u0006\u0010#\u001a\u00020\u0016H\u0002J\u0012\u0010&\u001a\u0004\u0018\u00010'2\u0006\u0010\u001f\u001a\u00020 H\u0002J(\u0010(\u001a\u00020)2\u0006\u0010\u001f\u001a\u00020 2\u0006\u0010\u001d\u001a\u00020\u001a2\u0006\u0010*\u001a\u00020\u001c2\u0006\u0010+\u001a\u00020\u0005H\u0002R\u001a\u0010\u0004\u001a\u00020\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0007\"\u0004\b\b\u0010\tR\u0010\u0010\n\u001a\u0004\u0018\u00010\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020\u001cX\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020\u001cX\u0082D¢\u0006\u0002\n\u0000¨\u0006-"}, d2 = {"Lcom/honer/artexmobile/Engine;", "", "<init>", "()V", "runningTask", "", "getRunningTask", "()J", "setRunningTask", "(J)V", "appCtx", "Landroid/content/Context;", "runSeq", "Ljava/util/concurrent/atomic/AtomicLong;", "rotIdx", "Ljava/util/concurrent/atomic/AtomicInteger;", "start", "", "ctx", "taskId", "stop", "isRunning", "", "loop", "my", "nextReady", "Lcom/honer/artexmobile/Intent;", "cmdOf", "", "it", "needsApproval", "task", "Lcom/honer/artexmobile/Task;", "pickProfile", "Lcom/honer/artexmobile/LlmProfile;", "worker", "PLAN_SYS", "WORK_SYS", "plan", "Lcom/honer/artexmobile/Engine$PlanRes;", "analyzeResult", "", "out", "evidenceId", "PlanRes", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = 48)
-/* loaded from: classes3.dex */
 public final class Engine {
     private static volatile Context appCtx;
     public static final Engine INSTANCE = new Engine();
@@ -44,7 +40,6 @@ public final class Engine {
     }
 
     /* compiled from: Engine.kt */
-    @Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0014\b\u0086\b\u0018\u00002\u00020\u0001B?\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u001e\u0010\u0006\u001a\u001a\u0012\u0016\u0012\u0014\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\b0\u0007\u0012\u0006\u0010\t\u001a\u00020\n¢\u0006\u0004\b\u000b\u0010\fJ\t\u0010\u0015\u001a\u00020\u0003HÆ\u0003J\t\u0010\u0016\u001a\u00020\u0005HÆ\u0003J!\u0010\u0017\u001a\u001a\u0012\u0016\u0012\u0014\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\b0\u0007HÆ\u0003J\t\u0010\u0018\u001a\u00020\nHÆ\u0003JI\u0010\u0019\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052 \b\u0002\u0010\u0006\u001a\u001a\u0012\u0016\u0012\u0014\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\b0\u00072\b\b\u0002\u0010\t\u001a\u00020\nHÆ\u0001J\u0013\u0010\u001a\u001a\u00020\u00032\b\u0010\u001b\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u001c\u001a\u00020\nHÖ\u0001J\t\u0010\u001d\u001a\u00020\u0005HÖ\u0001R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\r\u0010\u000eR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u0010R)\u0010\u0006\u001a\u001a\u0012\u0016\u0012\u0014\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00050\b0\u0007¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u0011\u0010\t\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\u0013\u0010\u0014¨\u0006\u001e"}, d2 = {"Lcom/honer/artexmobile/Engine$PlanRes;", "", "proveGoal", "", "summary", "", "intents", "", "Lkotlin/Triple;", "tokens", "", "<init>", "(ZLjava/lang/String;Ljava/util/List;I)V", "getProveGoal", "()Z", "getSummary", "()Ljava/lang/String;", "getIntents", "()Ljava/util/List;", "getTokens", "()I", "component1", "component2", "component3", "component4", "copy", "equals", "other", "hashCode", "toString", "app_debug"}, k = 1, mv = {2, 0, 0}, xi = 48)
     public static final /* data */ class PlanRes {
         private final List<Triple<String, String, String>> intents;
         private final boolean proveGoal;
@@ -132,7 +127,7 @@ public final class Engine {
         EngineService.Companion companion = EngineService.INSTANCE;
         Intrinsics.checkNotNull(app);
         companion.start(app, "Tarea #" + taskId + " en curso");
-        Thread t = new Thread(new Runnable() { // from class: com.honer.artexmobile.Engine$$ExternalSyntheticLambda0
+        Thread t = new Thread(new Runnable() {
             @Override // java.lang.Runnable
             public final void run() {
                 Engine.start$lambda$0(app, taskId, my);
@@ -140,8 +135,6 @@ public final class Engine {
         }, "artex-engine-" + taskId);
         t.start();
     }
-
-    /* JADX INFO: Access modifiers changed from: private */
     public static final void start$lambda$0(Context $app, long $taskId, long $my) {
         Engine engine = INSTANCE;
         Intrinsics.checkNotNull($app);
@@ -175,7 +168,7 @@ public final class Engine {
     /* JADX WARN: Code restructure failed: missing block: B:25:0x0089, code lost:
     
         com.honer.artexmobile.Db.setIntentStatus$default(com.honer.artexmobile.Db.INSTANCE, r0.getId(), "waiting_approval", null, 4, null);
-        com.honer.artexmobile.Db.INSTANCE.addActivity(r14, "gate", "Aprobación requerida: " + r0.getTool() + " · " + com.honer.artexmobile.ToolsKt.m177short(r7.cmdOf(r0), 200));
+        com.honer.artexmobile.Db.INSTANCE.addActivity(r14, "gate", "Aprobación requerida: " + r0.getTool() + " · " + com.honer.artexmobile.ToolsKt.shortText(r7.cmdOf(r0), 200));
         com.honer.artexmobile.Db.INSTANCE.setTaskStatus(r14, "waiting_approval");
      */
     /* JADX WARN: Code restructure failed: missing block: B:26:0x00d3, code lost:
@@ -224,7 +217,7 @@ public final class Engine {
                     if ("new".equals(ready.getStatus()) && needsApproval(task, ready)) {
                         Db.setIntentStatus$default(Db.INSTANCE, ready.getId(), "waiting_approval", null, 4, null);
                         Db.INSTANCE.addActivity(taskId, "gate", "Aprobación requerida: " + ready.getTool()
-                                + " · " + ToolsKt.m177short(cmdOf(ready), 200));
+                                + " · " + ToolsKt.shortText(cmdOf(ready), 200));
                         Db.INSTANCE.setTaskStatus(taskId, "waiting_approval");
                         break;
                     }
@@ -445,7 +438,7 @@ public final class Engine {
         Iterable $this$map$iv = Db.INSTANCE.facts(task.getId(), 40);
         Collection destination$iv$iv = new ArrayList(CollectionsKt.collectionSizeOrDefault($this$map$iv, 10));
         for (Object item$iv$iv : $this$map$iv) {
-            destination$iv$iv.add(ToolsKt.m177short(((Fact) item$iv$iv).getText(), 500));
+            destination$iv$iv.add(ToolsKt.shortText(((Fact) item$iv$iv).getText(), 500));
         }
         List facts2 = (List) destination$iv$iv;
         Iterable $this$map$iv2 = CollectionsKt.take(Db.INSTANCE.findings(task.getId()), 20);
@@ -477,7 +470,7 @@ public final class Engine {
             int $i$f$map3 = $i$f$map2;
             Iterable $this$mapTo$iv$iv2 = $this$mapTo$iv$iv;
             int $i$f$mapTo2 = $i$f$mapTo;
-            destination$iv$iv4.add("#" + it3.getId() + " [" + it3.getStatus() + "] " + it3.getTitle() + " | " + it3.getTool() + " | " + ToolsKt.m177short(it3.getArgs(), 200) + " => " + ToolsKt.m177short(it3.getResult(), 250));
+            destination$iv$iv4.add("#" + it3.getId() + " [" + it3.getStatus() + "] " + it3.getTitle() + " | " + it3.getTool() + " | " + ToolsKt.shortText(it3.getArgs(), 200) + " => " + ToolsKt.shortText(it3.getResult(), 250));
             $this$map$iv5 = $this$map$iv6;
             $i$f$map2 = $i$f$map3;
             $this$mapTo$iv$iv = $this$mapTo$iv$iv2;
